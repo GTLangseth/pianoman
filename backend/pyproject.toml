@@ -1,0 +1,26 @@
+[project]
+name = "pianoman-backend"
+version = "0.1.0"
+description = "pianoman guitar tab registry, audio DSP, Gemini transcription, and GarageBand export API"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "pydantic>=2.10.0",
+    "python-multipart>=0.0.18",
+    "httpx>=0.28.0",
+    "numpy>=2.1.0",
+    "scipy>=1.14.0",
+    "mido>=1.3.3",
+    "google-genai>=1.0.0",
+    "yt-dlp>=2025.1.15",
+    "python-dotenv>=1.0.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

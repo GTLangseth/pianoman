@@ -1,0 +1,42 @@
+[tools]
+python = "3.12"
+uv = "latest"
+node = "22"
+
+[tasks.setup]
+description = "Install backend (uv) and frontend (npm) dependencies"
+run = [
+  "cd backend && uv sync",
+  "cd frontend && npm install",
+]
+
+[tasks.dev]
+description = "Start both FastAPI backend (:8001) and Vite frontend (:5174)"
+run = "./start.sh"
+
+[tasks."dev:backend"]
+description = "Start FastAPI backend with auto-reload on :8001"
+run = "cd backend && uv run uvicorn app.main:app --host 127.0.0.1 --port 8001 --reload"
+
+[tasks."dev:frontend"]
+description = "Start Vite frontend dev server on :5174"
+run = "cd frontend && npm run dev -- --host 127.0.0.1 --port 5174"
+
+[tasks.test]
+description = "Run backend pytest suite"
+run = "cd backend && uv run pytest -v"
+
+[tasks.build]
+description = "Type-check and production-build the frontend"
+run = "cd frontend && npm run build"
+
+[tasks.check]
+description = "Run backend tests and frontend typecheck/build"
+run = [
+  "mise run test",
+  "mise run build",
+]
+
+[tasks."design:lint"]
+description = "Validate docs/DESIGN.md against the design.md format"
+run = "npx -y @google/design.md@0.4.0 lint docs/DESIGN.md"

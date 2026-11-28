@@ -1,0 +1,28 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+node_modules/
+.next/
+*.tsbuildinfo
+.DS_Store
+
+# Personal song registry, binary media, and DAW session export bundles (directories kept via .gitkeep)
+library/songs/*
+!library/songs/.gitkeep
+library/media/*
+!library/media/.gitkeep
+library/exports/*
+!library/exports/.gitkeep
+
+# Locally installed agent skills & editor scratch
+.agents/
+.claude/skills/
+skills-lock.json
+.claude/settings.local.json
+.claude/worktrees/
